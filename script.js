@@ -2,6 +2,9 @@
   "use strict";
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  // Shelf content lives here; the HTML only provides the three row containers.
+  const SHELF_ITEMS = {"movies":[["Stranger Things","2016","🎬","art-pink"],["From","2022","📺","art-purple"],["Avengers: Infinity War","2018","🦸","art-blue"],["Spider-Man: Homecoming","2017","🕷️","art-lime"],["The Shawshank Redemption","1994","🎞️","art-yellow"],["Interstellar","2014","🚀","art-blue"],["The Green Mile","1999","💚","art-pink"],["City of God","2002","🌆","art-purple"],["Parasite","2019","🪲","art-blue"],["The Lion King","1994","🦁","art-lime"],["Sherlock","2010","🕵️","art-yellow"],["Modern Times","1936","🎥","art-blue"],["Dune","2021","🏜️","art-pink"],["Modern Family","2009","🏡","art-purple"],["Young Sheldon","2017","🧪","art-blue"],["M3GAN","2022","🤖","art-lime"],["The Meg","2018","🦈","art-yellow"],["WALL-E","2008","🤖","art-blue"],["How to Train Your Dragon","2010","🐉","art-pink"],["Flow","2024","🌊","art-purple"],["The Wizard of Oz","1939","🌪️","art-blue"],["Lupin","2021","🕵️","art-lime"],["3 Body Problem","2024","🌌","art-yellow"],["Dark","2017","🌑","art-blue"],["Mr. Bean","1990","🤵","art-pink"],["Daredevil","2015","😈","art-purple"],["Black Panther","2018","🐾","art-blue"],["The Haunting of Hill House","2018","🏚️","art-lime"],["Regular Show","2010","🎨","art-yellow"],["Oggy and the Cockroaches","1998","🐞","art-blue"],["Gopal Bhar","2010","📜","art-pink"],["Tom and Jerry","1940","🐱","art-purple"],["Looney Tunes","1930","🐰","art-blue"],["Mr. Robot","2015","💻","art-lime"],["The Queen's Gambit","2020","♟️","art-yellow"],["The Boys","2019","🦸","art-blue"],["No One Will Miss Us","2024","🏫","art-pink"],["The Dictator","2012","🎭","art-purple"],["Monkey King","2023","🐒","art-blue"],["Rise of the Planet of the Apes","2011","🦍","art-lime"],["Now You See Me","2013","🎩","art-yellow"],["Loki","2021","🌀","art-blue"],["Harry Potter","2001","🪄","art-pink"],["Godzilla Minus One","2023","🦖","art-purple"],["Zootopia","2016","🦊","art-blue"],["Jaws","1975","🦈","art-lime"],["Alien","1979","👽","art-yellow"],["Chucky","1988","🧸","art-blue"],["The Dark Knight","2008","🦇","art-pink"],["Aladdin","1992","🧞","art-purple"],["Resident Evil","2002","🧟","art-blue"],["The Three-Body Problem","2023","🌐","art-lime"],["Project Hail Mary","2026","🚀","art-yellow"],["All of Us Are Dead","2022","🧟","art-blue"],["Squid Game","2021","🔴","art-pink"],["Alice in Borderland","2020","🃏","art-purple"],["The Office","2005","🏢","art-blue"],["Criminal Minds","2005","🧠","art-lime"],["The Legend of Korra","2012","🌊","art-yellow"],["Monarch: Legacy of Monsters","2023","🦖","art-blue"],["Under the Dome","2013","🏙️","art-pink"],["The Big Bang Theory","2007","⚛️","art-purple"],["Key & Peele","2012","🎭","art-yellow"]],"books":[["Ekjon Durbol Manush","Muhammed Zafar Iqbal","📖","art-pink"],["Holud Himu Kalo RAB","Humayun Ahmed","📚","art-purple"],["Himu's Babar Kothamala","Humayun Ahmed","📘","art-blue"],["Amar Bondhu Rashed","Muhammed Zafar Iqbal","📙","art-lime"],["Asmanira Tin Bon","Humayun Ahmed","📕","art-yellow"],["Bokulappu","Muhammed Zafar Iqbal","📗","art-pink"],["Litu Brittanto","Muhammed Zafar Iqbal","📖","art-purple"],["Cranial","Muhammed Zafar Iqbal","📚","art-blue"],["Meyetir Naam Narina","Muhammed Zafar Iqbal","📘","art-lime"],["Rasha","Muhammed Zafar Iqbal","📙","art-yellow"],["Nirmala","Munshi Premchand","📕","art-pink"],["Joloj","Muhammed Zafar Iqbal","📗","art-purple"],["Dosshi K-jon","Muhammed Zafar Iqbal","📖","art-blue"],["Se Ashe Dhire","Humayun Ahmed","📚","art-lime"],["Pishachini","Muhammed Zafar Iqbal","📘","art-yellow"],["We Have Always Lived in the Castle","Shirley Jackson","📙","art-pink"],["Dushtu Dushto Cheler Dol","Muhammed Zafar Iqbal","📕","art-purple"],["Devdas","Sarat Chandra Chattopadhyay","📗","art-blue"],["Gouripur Junction","Humayun Ahmed","📖","art-lime"],["Kepler 22B","Muhammed Zafar Iqbal","📚","art-yellow"],["Vuter Baccha Solaiman","Muhammed Zafar Iqbal","📘","art-pink"],["Vuter Baccha Kotkoti","Muhammed Zafar Iqbal","📙","art-purple"],["Everything, Everything","Nicola Yoon","📕","art-blue"],["Pret","Muhammed Zafar Iqbal","📗","art-lime"],["Hartan Ishkapon","Humayun Ahmed","📖","art-yellow"],["Tooki Ebong Jhaer Dusshashik Obhijan","Muhammed Zafar Iqbal","📚","art-pink"],["Akash Jora Megh","Humayun Ahmed","📘","art-purple"],["Aaj Ami Kothao Jabo Na","Humayun Ahmed","📙","art-blue"],["Amra Keu Basay Nei","Humayun Ahmed","📕","art-lime"],["Science Fiction Samagra, Parts 1–5","Muhammed Zafar Iqbal","📗","art-yellow"],["Amra O Crab Nebula","Muhammed Zafar Iqbal","📖","art-pink"],["Gabbu","Muhammed Zafar Iqbal","📚","art-purple"],["Hat Kata Robin","Muhammed Zafar Iqbal","📘","art-blue"],["Rongin Chosma","Muhammed Zafar Iqbal","📙","art-lime"],["Ananto Nakkhatro Bithi","Humayun Ahmed","📕","art-yellow"],["Sobuj Velvet","Muhammed Zafar Iqbal","📗","art-pink"],["Brikkhokotha","Humayun Ahmed","📖","art-purple"],["Andhokarer Gaan","Humayun Ahmed","📚","art-blue"],["Kajoler Dinratri","Muhammed Zafar Iqbal","📘","art-lime"],["Misir Ali Omnibus 2","Humayun Ahmed","📙","art-yellow"],["Ballpoint","Humayun Ahmed","📕","art-pink"],["Beji","Muhammed Zafar Iqbal","📗","art-purple"],["Amar Ache Jol","Humayun Ahmed","📖","art-blue"],["Tinni O Bonya","Muhammed Zafar Iqbal","📚","art-lime"],["Kabil Kohkafi","Muhammed Zafar Iqbal","📘","art-yellow"],["Chayabithi","Humayun Ahmed","📙","art-pink"],["Ratuler Raat Ratuler Din","Muhammed Zafar Iqbal","📕","art-purple"],["Shuvro Samagra","Humayun Ahmed","📗","art-blue"],["Labu Elo Shohoray","Muhammed Zafar Iqbal","📖","art-lime"],["They Both Die at the End","Adam Silvera","📚","art-yellow"],["Ami Ebong Koyekti Projapoti","Humayun Ahmed","📘","art-pink"],["Graphic Myths and Legends: The Trojan Horse","Not specified","📙","art-purple"],["Misir Ali Omnibus 1","Humayun Ahmed","📕","art-blue"],["Chele Manushi","Muhammed Zafar Iqbal","📗","art-lime"],["Fera","Humayun Ahmed","📖","art-yellow"],["HaJaBaRaLa","Sukumar Ray","📚","art-pink"],["Himu Somogro 1","Humayun Ahmed","📘","art-purple"],["Naeera","Muhammed Zafar Iqbal","📙","art-blue"],["Jokhon Namibe Adhar","Humayun Ahmed","📕","art-lime"],["Deyal","Humayun Ahmed","📗","art-yellow"],["Camp","Muhammed Zafar Iqbal","📖","art-pink"],["Tituni Ebong Tituni","Muhammed Zafar Iqbal","📚","art-purple"],["Prodigy","Not specified","📘","art-blue"],["Badshah Namdar","Humayun Ahmed","📙","art-lime"],["And Then There Were None","Agatha Christie","📕","art-yellow"],["Onish","Humayun Ahmed","📗","art-pink"],["Brishti Bilash","Humayun Ahmed","📖","art-purple"],["02 Dorjar Opashe","Humayun Ahmed","📚","art-blue"],["Aj Dupure Tomar Nimontron","Humayun Ahmed","📘","art-lime"],["Metsis","Muhammed Zafar Iqbal","📙","art-yellow"],["Schooler Nam Pothochari","Muhammed Zafar Iqbal","📕","art-pink"],["Serina","Muhammed Zafar Iqbal","📗","art-purple"],["Animan","Muhammed Zafar Iqbal","📖","art-blue"],["To All the Boys I've Loved Before","Jenny Han","📚","art-lime"],["Ikaras","Muhammed Zafar Iqbal","📘","art-yellow"],["Aaj Himur Biye","Humayun Ahmed","📙","art-pink"],["Ekjon Oti Manobi","Muhammed Zafar Iqbal","📕","art-purple"],["The Sun Is Also a Star","Nicola Yoon","📗","art-blue"],["Ritin","Muhammed Zafar Iqbal","📖","art-lime"],["Akhi Abong Amra Kojon","Muhammed Zafar Iqbal","📚","art-yellow"],["Kach Somudro","Muhammed Zafar Iqbal","📘","art-pink"],["Aporahnyo","Humayun Ahmed","📙","art-purple"],["Brishtir Thikana","Muhammed Zafar Iqbal","📕","art-blue"],["Doler Nam Black Dragon","Muhammed Zafar Iqbal","📗","art-lime"],["01 Megher Chaya","Humayun Ahmed","📖","art-yellow"],["Biggani Safdar Alir Moha Moha Abiskar","Muhammed Zafar Iqbal","📚","art-pink"],["Char Bondhu","Not specified","📘","art-purple"],["Greek Myths & Tales: Epic Tales","Not specified","📙","art-blue"],["Harry Potter and the Sorcerer's Stone","J. K. Rowling","📕","art-lime"],["Himu Somogro 2","Humayun Ahmed","📗","art-yellow"],["Ami Ebong Amra","Humayun Ahmed","📖","art-pink"],["Jara Biobot","Muhammed Zafar Iqbal","📚","art-purple"],["T-Rax Er Sondhane","Muhammed Zafar Iqbal","📘","art-blue"],["Bohubrihi","Humayun Ahmed","📙","art-lime"],["Ami Topu","Muhammed Zafar Iqbal","📕","art-yellow"],["Nut Boltu","Muhammed Zafar Iqbal","📗","art-pink"],["Epitaph","Humayun Ahmed","📖","art-purple"],["Copotronic Sukh Dukkho","Muhammed Zafar Iqbal","📚","art-blue"],["Parapar","Humayun Ahmed","📘","art-lime"],["Misir Ali Omnibus 3","Humayun Ahmed","📙","art-yellow"],["Golpo Samagra","Humayun Ahmed","📕","art-pink"],["Shahnaj O Captain Dablu","Muhammed Zafar Iqbal","📗","art-purple"],["Robo Nogori","Muhammed Zafar Iqbal","📖","art-blue"],["Biggani Anik Lumba","Muhammed Zafar Iqbal","📚","art-lime"],["Chayalin","Muhammed Zafar Iqbal","📘","art-yellow"],["Angul Kata Jaglu","Humayun Ahmed","📙","art-pink"],["Tukunjil","Muhammed Zafar Iqbal","📕","art-purple"],["Raju O Agunalir Vut","Muhammed Zafar Iqbal","📗","art-blue"],["Badol Diner Dwitiyo Kodom Phul","Humayun Ahmed","📖","art-lime"],["Achinpur","Humayun Ahmed","📚","art-yellow"],["Eka Eka","Humayun Ahmed","📘","art-pink"],["Ekjon Mayaboti","Humayun Ahmed","📙","art-purple"],["Dui Duari","Humayun Ahmed","📕","art-blue"],["If I Stay","Gayle Forman","📗","art-lime"],["Anna and the French Kiss","Stephanie Perkins","📖","art-yellow"],["Meku Kahini","Muhammed Zafar Iqbal","📚","art-pink"],["Biborno Tushar","Muhammed Zafar Iqbal","📘","art-purple"],["Eeron","Muhammed Zafar Iqbal","📙","art-blue"],["Shuvo Jonmodin","Muhammed Zafar Iqbal","📕","art-lime"],["Blackholer Baccha","Muhammed Zafar Iqbal","📗","art-yellow"],["Jarul Chowdhury Manikjor","Muhammed Zafar Iqbal","📖","art-pink"],["The Little Prince","Antoine de Saint-Exupéry","📚","art-purple"],["Akash Bariye Dao","Muhammed Zafar Iqbal","📘","art-blue"],["Saira Scientist","Muhammed Zafar Iqbal","📙","art-lime"],["Omicronic Rupantor","Muhammed Zafar Iqbal","📕","art-yellow"],["Rup Rupali","Muhammed Zafar Iqbal","📗","art-pink"],["Dure Kothao","Humayun Ahmed","📖","art-purple"],["Ei Sob Din Ratri","Humayun Ahmed","📚","art-blue"],["Ghanada Samagra 02","Not specified","📘","art-lime"],["Jol Manob","Muhammed Zafar Iqbal","📙","art-yellow"],["Dipu Number Two","Muhammed Zafar Iqbal","📕","art-pink"],["Danob","Muhammed Zafar Iqbal","📗","art-purple"],["Onno Bhuban","Humayun Ahmed","📖","art-blue"],["Chaya Songi","Humayun Ahmed","📚","art-lime"],["Ashabori","Humayun Ahmed","📘","art-yellow"],["Himu Ebong Harvard Ph.D. Boltu Bhai","Humayun Ahmed","📙","art-pink"],["Gramer Nam Kakondubi","Muhammed Zafar Iqbal","📕","art-purple"],["Six Interesting Incidents","Not specified","📗","art-blue"],["Abol Tabol","Sukumar Ray","📖","art-lime"],["Amader Shada Bari","Humayun Ahmed","📚","art-yellow"],["Shanta Paribar","Muhammed Zafar Iqbal","📘","art-pink"],["Ekta Vuter Golpo","Muhammed Zafar Iqbal","📙","art-purple"],["Aj Chitrar Biye","Humayun Ahmed","📕","art-blue"],["Ayna Ghor","Humayun Ahmed","📗","art-lime"],["Anondo Bedonar Kabbo","Humayun Ahmed","📖","art-yellow"],["Bubuner Baba","Muhammed Zafar Iqbal","📚","art-pink"],["Nitu Aar Tar Bandhura","Muhammed Zafar Iqbal","📘","art-purple"],["1984","George Orwell","📕","art-blue"],["Animal Farm","George Orwell","🐖","art-lime"],["The Alchemist","Paulo Coelho","📙","art-purple"],["The Book Thief","Markus Zusak","📚","art-pink"],["The Hobbit","J. R. R. Tolkien","🧙","art-yellow"],["The Stranger","Albert Camus","📖","art-blue"]],"mangaAnime":[["Spirited Away","on the shelf","🐉","art-pink"],["Spider-Man: Into the Spider-Verse","on the shelf","🕸️","art-purple"],["Your Name","on the shelf","🌠","art-blue"],["Demon Slayer","on the shelf","⚔️","art-lime"],["Saiki K.","on the shelf","😐","art-yellow"],["Attack on Titan","on the shelf","🧱","art-blue"],["My Hero Academia","on the shelf","🦸","art-pink"],["Assassination Classroom","on the shelf","🎓","art-purple"],["A Silent Voice","on the shelf","🕊️","art-blue"],["Chainsaw Man","on the shelf","🪚","art-lime"],["Avatar: The Last Airbender","on the shelf","🌪️","art-yellow"],["Death Note","on the shelf","📓","art-blue"],["Gachiakuta","on the shelf","🧱","art-pink"],["Jujutsu Kaisen","on the shelf","👊","art-purple"],["Frieren","on the shelf","🧝","art-blue"],["One Punch Man","on the shelf","👊","art-lime"],["Gintama","on the shelf","🍡","art-yellow"],["The Apothecary Diaries","on the shelf","🌿","art-blue"],["Mob Psycho 100","on the shelf","👻","art-pink"],["Dandadan","on the shelf","👽","art-purple"],["Sakamoto Days","on the shelf","🗡️","art-blue"],["My Daemon","on the shelf","🐾","art-lime"],["Tokyo Ghoul","on the shelf","👁️","art-yellow"],["The Promised Neverland","on the shelf","🧩","art-blue"],["Junji Ito Collection","on the shelf","👹","art-pink"],["Classroom of the Elite","on the shelf","🎓","art-purple"],["Omniscient Reader's Viewpoint","on the shelf","📖","art-blue"],["The Greatest Estate Developer","on the shelf","🏗️","art-lime"],["Wind Breaker","on the shelf","🚴","art-pink"],["The Legend of the Northern Blade","on the shelf","⚔️","art-blue"],["Solo Leveling","on the shelf","🗡️","art-purple"],["Leviathan","on the shelf","🌊","art-blue"],["Overgeared","on the shelf","⚒️","art-lime"],["Evolution Begins With a Big Tree","on the shelf","🌳","art-green"],["99,999+ Wooden Stick","on the shelf","🪵","art-yellow"],["Sweet Home","on the shelf","🏚️","art-pink"],["My Girlfriend","on the shelf","💗","art-purple"],["Uzumaki","on the shelf","🌀","art-blue"],["Monster","on the shelf","👁️","art-yellow"],["Parasite","on the shelf","🪲","art-lime"],["Nebula's Civilization","on the shelf","🌌","art-purple"]]};
+
   const toastRegion = $("#toastRegion");
   const modal = $("#modal");
   const modalTitle = $("#modalTitle");
@@ -372,6 +375,46 @@
     if (entry) openModal(entry);
   }));
 
+
+  // Render shelf cards from the data above. Keeping content separate from markup
+  // makes the collection easier to update while preserving the existing card DOM.
+  $$(".shelf-row[data-shelf-kind]").forEach(row => {
+    const kind = row.dataset.shelfKind;
+    const track = $(".shelf-track", row);
+    const items = SHELF_ITEMS[kind] || [];
+    if (!track) return;
+
+    const fragment = document.createDocumentFragment();
+    items.forEach(([title, tag, icon, artClass]) => {
+      const tile = document.createElement("button");
+      tile.type = "button";
+      tile.className = "shelf-tile";
+      tile.dataset.title = title;
+      tile.dataset.tag = tag;
+      tile.dataset.icon = icon;
+
+      const art = document.createElement("span");
+      art.className = `tile-art ${artClass}`;
+      art.setAttribute("aria-hidden", "true");
+      art.textContent = icon;
+
+      const heading = document.createElement("span");
+      heading.className = "tile-title";
+      heading.textContent = title;
+
+      tile.append(art, heading);
+      // Anime intentionally has no visible subheading.
+      if (kind !== "mangaAnime") {
+        const subheading = document.createElement("span");
+        subheading.className = "tile-tag";
+        subheading.textContent = tag;
+        tile.appendChild(subheading);
+      }
+      fragment.appendChild(tile);
+    });
+    track.appendChild(fragment);
+  });
+
   // The Shelf: three seamless copies. Animation is scheduled only while the row is visible.
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   $$(".shelf-row").forEach(row => {
@@ -379,7 +422,6 @@
     if (!track || !track.children.length) return;
 
     const originals = [...track.children];
-    originals.forEach(node => { node.dataset.originalTile = "true"; });
     for (let copy = 0; copy < 2; copy++) {
       originals.forEach(node => {
         const clone = node.cloneNode(true);
@@ -500,17 +542,27 @@
     });
   });
 
-  // Shelf tiles open a tiny review file — unless the user was just dragging.
-  $$(".shelf-tile:not([data-shelf-clone])").forEach(tileEl => {
-    tileEl.addEventListener("click", () => {
-      const row = tileEl.closest(".shelf-row");
-      if (row && row.dataset.moved) { delete row.dataset.moved; return; }
-      openModal({
-        eyebrow: `THE SHELF / ${(tileEl.dataset.tag || "UNFILED").toUpperCase()}`,
-        title: tileEl.dataset.title || "Untitled masterpiece",
-        body: tileEl.dataset.review || "No notes. Suspicious.",
-        icon: tileEl.dataset.icon || "✳"
-      });
+  // One delegated listener handles every original tile; cloned loop copies stay inert.
+  $("#shelf")?.addEventListener("click", event => {
+    const tileEl = event.target.closest?.(".shelf-tile");
+    if (!tileEl || tileEl.dataset.shelfClone) return;
+
+    const row = tileEl.closest(".shelf-row");
+    if (row && row.dataset.moved) { delete row.dataset.moved; return; }
+
+    const kind = row?.dataset.shelfKind;
+    const title = tileEl.dataset.title || "Untitled masterpiece";
+    const tag = tileEl.dataset.tag || "UNFILED";
+    let body = "No notes. Suspicious.";
+    if (kind === "books") body = `${title} by ${tag}. On the reading shelf.`;
+    else if (kind === "movies") body = `${title} (${tag}) is on the shelf. A story worth keeping track of.`;
+    else if (kind === "mangaAnime") body = `${title} is on the shelf. A story worth keeping track of.`;
+
+    openModal({
+      eyebrow: `THE SHELF / ${tag.toUpperCase()}`,
+      title,
+      body,
+      icon: tileEl.dataset.icon || "✳"
     });
   });
 
